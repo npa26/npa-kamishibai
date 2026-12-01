@@ -53,34 +53,34 @@
   ],
 "scopes": {
     "aud01": [
-      "WH EO RM"
-    ],
-    "aud02": [
       "QC Spice"
     ],
-    "aud03": [
+    "aud02": [
       "WH Spice RM"
     ],
-    "aud04": [
+    "aud03": [
       "Chiller"
     ],
-    "aud05": [
+    "aud04": [
       "Sterilization 4"
     ],
-    "aud06": [
+    "aud05": [
       "Workshop"
     ],
-    "aud07": [
+    "aud06": [
       "WH Chemical"
     ],
-    "aud08": [
+    "aud07": [
       "Archem"
     ],
-    "aud09": [
+    "aud08": [
       "Sterilization 3"
     ],
-    "aud10": [
+    "aud09": [
       "WH Spice FG"
+    ],
+    "aud10": [
+      "Cleaning machine"
     ]
   },
   "locations": [
