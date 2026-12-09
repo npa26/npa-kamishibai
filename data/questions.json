@@ -53,34 +53,34 @@
   ],
 "scopes": {
     "aud01": [
-      "Chiller"
-    ],
-    "aud02": [
       "Sterilization 4"
     ],
-    "aud03": [
+    "aud02": [
       "Workshop"
     ],
-    "aud04": [
+    "aud03": [
       "WH Chemical"
     ],
-    "aud05": [
+    "aud04": [
       "Archem"
     ],
-    "aud06": [
+    "aud05": [
       "Sterilization 3"
     ],
-    "aud07": [
+    "aud06": [
       "WH Spice FG"
     ],
-    "aud08": [
+    "aud07": [
       "Cleaning machine"
     ],
-    "aud09": [
+    "aud08": [
       "Single Spice"
     ],
-    "aud10": [
+    "aud09": [
       "Hammermill 2"
+    ],
+    "aud10": [
+      "Drying machine"
     ]
   },
   "locations": [
