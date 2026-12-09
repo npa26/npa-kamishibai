@@ -70,7 +70,19 @@ Terima kasih.</textarea>
 
 <script>
 (function(){
-  const JSON_URLS = [ './data/questions.json', 'data/questions.json', './questions.json', 'questions.json' ];
+  const DATA_FILES = {
+  auditors  : './data/auditors.json',
+  locations : './data/locations.json',
+  scopes    : './data/scopes.json',
+  questions : './data/questions.json'
+};
+
+const LEGACY_JSON_URLS = [
+ './data/questions.json',
+ 'data/questions.json',
+ './questions.json',
+ 'questions.json'
+];
   const CRLF = '\r\n';
 
   const store = { get k(){ return JSON.parse(localStorage.getItem('sched_cfg')||'{}'); }, set k(v){ localStorage.setItem('sched_cfg', JSON.stringify(v)); } };
@@ -109,12 +121,56 @@ Terima kasih.</textarea>
 
   function escapeHtml(s){ return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
   async function fetchJSON(url){ const r=await fetch(url,{cache:'no-store'}); if(!r.ok) throw new Error('HTTP '+r.status+' '+r.statusText+' @ '+url); return r.json(); }
-  async function loadData(){ let lastErr=null; for(const u of JSON_URLS){ try{ return await fetchJSON(u); }catch(e){ lastErr=e; } } throw lastErr||new Error('Unknown error'); }
+  async function loadData(){
+
+  try{
+
+    const [
+      auditors,
+      locations,
+      scopes,
+      questions
+    ] = await Promise.all([
+      fetchJSON(DATA_FILES.auditors),
+      fetchJSON(DATA_FILES.locations),
+      fetchJSON(DATA_FILES.scopes),
+      fetchJSON(DATA_FILES.questions)
+    ]);
+
+    return {
+      auditors  : auditors.auditors  || [],
+      locations : locations.locations || [],
+      scopes    : scopes || {},
+      questions : questions.questions || []
+    };
+
+  }catch(ex){
+
+    console.warn(
+      'Format multi-file tidak ditemukan, fallback ke format lama',
+      ex
+    );
+
+    let lastErr = null;
+
+    for(const u of LEGACY_JSON_URLS){
+
+      try{
+        return await fetchJSON(u);
+      }catch(e){
+        lastErr=e;
+      }
+
+    }
+
+    throw lastErr || ex;
+  }
+}
 
   function withUIDLocations(arr){ return (arr||[]).map((l,i)=> Object.assign({}, l, { uid: String(l.key??'')+'|'+String(l.name??'')+'#'+i })); }
   function toSlug(s){ return String(s||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,''); }
 
-  function getOffdaysForAuditor(auditorId){ const week=getWIBISOWeek(); const days=[1,2,3,4,5]; const shuffled=seededShuffle(days, hashStr(auditorId+':'+week+':off')); return shuffled.slice(0,2).sort(); }
+  function getOffdaysForAuditor(auditorId){ const week=getWIBISOWeek(); const days=[1,2,3,4,5]; const shuffled=seededShuffle(days, hashStr(auditorId+':'+week+':off')); return shuffled.slice(0,1).sort(); }
   function applyTemplate(str, dict){ return str.replace(/\{\{(.*?)\}\}/g, (_,k)=> String(dict[k.trim()] ?? '')); }
   function composeScheduleMailto(to, tplSubject, tplBody, tanggal, lokasi){
     // hilangkan QR link di email → jangan isi qr_url
