@@ -52,35 +52,35 @@
     }
   ],
 "scopes": {
-    "aud01": [
-      "Sterilization 3"
-    ],
-    "aud02": [
+    "aud021": [
       "WH Spice FG"
     ],
-    "aud03": [
+    "aud02": [
       "Cleaning machine"
     ],
-    "aud04": [
+    "aud03": [
       "Single Spice"
     ],
-    "aud05": [
+    "aud04": [
       "Hammermill 2"
     ],
-    "aud06": [
+    "aud05": [
       "Drying machine"
     ],
-    "aud07": [
+    "aud06": [
       "Genset"
     ],
-    "aud08": [
+    "aud07": [
       "Sterilization 1"
     ],
-    "aud09": [
+    "aud08": [
       "WH EO FG"
     ],
-    "aud10": [
+    "aud09": [
       "Grading"
+    ],
+    "aud10": [
+      "Hammermill 1"
     ]
   },
   "locations": [
